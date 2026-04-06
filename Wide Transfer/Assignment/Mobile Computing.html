@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Tax Calculator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+    }
+
+    .app {
+      max-width: 420px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #0f766e;
+      color: white;
+      padding: 16px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .card {
+      padding: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #0f766e;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 20px;
+      background: #ecfeff;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .result p {
+      margin: 8px 0;
+      font-size: 16px;
+    }
+
+    footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 10px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <header>Property Tax Calculator</header>
+
+  <div class="card">
+    <label>Actual Property Value ($)</label>
+    <input type="number" id="actualValue" placeholder="Enter actual value" />
+
+    <button onclick="calculateTax()">Calculate</button>
+
+    <div id="output" class="result" style="display:none;">
+      <p><strong>Assessment Value:</strong> $<span id="assessment"></span></p>
+      <p><strong>Property Tax:</strong> $<span id="tax"></span></p>
+    </div>
+  </div>
+
+  <footer>Mobile Application Development • Mini Project</footer>
+</div>
+
+<script>
+  function calculateTax() {
+    const actual = parseFloat(document.getElementById('actualValue').value);
+
+    if (!actual || actual <= 0) {
+      alert('Please enter a valid property value');
+      return;
+    }
+
+    // Assessment value is 60% of actual value
+    const assessment = actual * 0.60;
+
+    // Property tax is $0.64 per $100 of assessment value
+    const tax = (assessment / 100) * 0.64;
+
+    document.getElementById('assessment').innerText = assessment.toFixed(2);
+    document.getElementById('tax').innerText = tax.toFixed(2);
+    document.getElementById('output').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
